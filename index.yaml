@@ -275,6 +275,17 @@ entries:
     version: 0.1.0
   recyclarr:
   - apiVersion: v2
+    appVersion: 9.0.0
+    created: "2026-11-29T20:04:00.012006374Z"
+    description: A Helm chart for deploying Recyclarr, which syncs TRaSH Guides quality
+      profiles and custom formats to Sonarr and Radarr
+    digest: bdbc31f74f5b4f52ae212a79e8e518ac2ec7ddc2bf267fcdf962901813edfc93
+    name: recyclarr
+    type: application
+    urls:
+    - https://github.com/mikinhas/helm-charts/releases/download/recyclarr-9.0.0/recyclarr-9.0.0.tgz
+    version: 9.0.0
+  - apiVersion: v2
     appVersion: 8.8.1
     created: "2026-11-05T19:47:11.274436011Z"
     description: A Helm chart for deploying Recyclarr, which syncs TRaSH Guides quality
@@ -438,4 +449,4 @@ entries:
     urls:
     - https://github.com/mikinhas/helm-charts/releases/download/transmission-0.1.0/transmission-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-24T17:08:59.453928411Z"
+generated: "2026-11-29T20:04:00.012044358Z"
