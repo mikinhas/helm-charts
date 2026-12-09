@@ -6,8 +6,9 @@ Recyclarr syncs the quality profiles, quality definitions and custom formats mai
 [TRaSH Guides](https://trash-guides.info/) into Sonarr and Radarr, so release selection follows
 well-maintained rules instead of the stock defaults.
 
-Recyclarr is a one-shot CLI. This chart runs `recyclarr sync` as a **CronJob** rather than
-keeping the image's built-in cron daemon resident between syncs.
+Since v9 the Recyclarr image is a long-running server with a built-in scheduler (container
+arguments no longer run the CLI). This chart runs it as a single-replica **Deployment**; syncs
+follow the schedule in `settings`, or are triggered on demand with `kubectl exec`.
 
 ## Installation
 
@@ -21,18 +22,18 @@ helm install recyclarr mikinhas/recyclarr
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `image.repository` | Docker image | `ghcr.io/recyclarr/recyclarr` |
-| `image.tag` | Image tag | `8.8.1` |
+| `image.tag` | Image tag | `9.0.0` |
 | `image.pullPolicy` | Pull policy | `IfNotPresent` |
-| `schedule` | Cron schedule | `0 4 * * *` |
-| `timeZone` | Time zone the schedule is evaluated in | `Europe/Paris` |
-| `concurrencyPolicy` | CronJob concurrency policy | `Forbid` |
-| `suspend` | Keep the CronJob but never run it | `false` |
-| `args` | Arguments passed to the `recyclarr` CLI | `[sync]` |
+| `settings` | Contents of `settings.yml` (map, merged with the defaults) | schedule + text logs |
+| `settings.server.schedule.cron` | Sync schedule, evaluated in the `TZ` time zone | `0 4 * * *` |
+| `settings.server.schedule.enabled` | Set to `false` to disable scheduled syncs | `true` |
+| `apiKey.existingSecret` | Existing Secret holding the server API key (generated if empty) | `""` |
+| `apiKey.secretKey` | Key of the API key in that Secret | `RECYCLARR_API_KEY` |
 | `config` | Contents of `recyclarr.yml` (string, rendered with `tpl`) | commented example |
 | `secrets` | Contents of `secrets.yml` (string), for `!secret` references | `""` |
 | `envFrom` | Extra env sources, e.g. a Secret holding API keys | `[]` |
 | `podEnvVars` | Environment variables | `TZ=Europe/Paris` |
-| `persistence.enabled` | Keep Recyclarr's data dir (git clones, logs) between runs | `false` |
+| `persistence.enabled` | Keep Recyclarr's data dir (git clones, logs, state) across restarts | `false` |
 | `resources` | CPU/Memory resource limits | `{}` |
 
 ### Configuration file
@@ -72,12 +73,34 @@ Ready-made configurations for every TRaSH profile (1080p / 2160p, VO / VF / VOST
 German...) live in the [config-templates](https://github.com/recyclarr/config-templates)
 repository: copy one under `config` and replace `base_url` / `api_key`.
 
-### Preview mode
+### Settings
 
-Set `args: [sync, --preview]` to log what would change without touching Sonarr or Radarr.
+`settings` is rendered to `/config/settings.yml`. Add your own keys next to the defaults, for
+instance local custom formats mounted through `volumes` / `volumeMounts`:
+
+```yaml
+settings:
+  resource_providers:
+    - name: local-radarr
+      type: custom-formats
+      path: /custom-formats/radarr
+      service: radarr
+```
+
+`recyclarr.yml` is mounted in `/config/configs/`. The pod restarts whenever `settings` or
+`config` change; an invalid configuration stops the server at startup (CrashLoopBackOff).
 
 ### Running a sync now
 
 ```bash
-kubectl create job --from=cronjob/recyclarr recyclarr-manual-$(date +%s)
+kubectl exec deploy/recyclarr -- recyclarr sync
 ```
+
+Add `--preview` to log what would change without touching Sonarr or Radarr.
+
+### Upgrading from chart 8.x
+
+The CronJob is replaced by a Deployment. `schedule`, `timeZone`, `concurrencyPolicy`,
+`startingDeadlineSeconds`, `*JobsHistoryLimit`, `backoffLimit`, `suspend` and `args` are gone:
+move the schedule to `settings.server.schedule.cron`, and move any `settings.yml` you mounted
+yourself into `settings`.

@@ -6,7 +6,7 @@ type: application
 
 # Chart version and appVersion follow the image version (see renovate.json at the repo root).
 # renovate: datasource=docker depName=ghcr.io/recyclarr/recyclarr
-version: 9.0.0
+version: 9.0.1
 
 # renovate: datasource=docker depName=ghcr.io/recyclarr/recyclarr
 appVersion: "9.0.0"
