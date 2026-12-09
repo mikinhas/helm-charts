@@ -307,6 +307,18 @@ entries:
     urls:
     - https://github.com/mikinhas/helm-charts/releases/download/recyclarr-8.8.1/recyclarr-8.8.1.tgz
     version: 8.8.1
+  seerr:
+  - apiVersion: v2
+    appVersion: 3.5.2
+    created: "2026-12-09T10:28:50.639806507Z"
+    description: A Helm chart for deploying Seerr (formerly Jellyseerr), a request
+      management and media discovery tool for Jellyfin
+    digest: 50c0dc911b8dcc11726ec1993ce9ff42cdd680856321c69bc1ec7096bedc52ef
+    name: seerr
+    type: application
+    urls:
+    - https://github.com/mikinhas/helm-charts/releases/download/seerr-3.5.2/seerr-3.5.2.tgz
+    version: 3.5.2
   sickchill:
   - apiVersion: v2
     appVersion: 2024.3.1
@@ -460,4 +472,4 @@ entries:
     urls:
     - https://github.com/mikinhas/helm-charts/releases/download/transmission-0.1.0/transmission-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-09T09:53:48.947809252Z"
+generated: "2026-12-09T10:28:50.639874169Z"
