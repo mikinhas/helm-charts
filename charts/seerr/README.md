@@ -1,4 +1,4 @@
-# Jellyseerr Helm Chart
+# Seerr Helm Chart
 
 Helm chart to deploy [Seerr](https://github.com/seerr-team/seerr) (formerly Jellyseerr) on Kubernetes.
 
@@ -15,7 +15,7 @@ Seerr 3.x is required for Jellyfin 10.11+ / 12: older Jellyseerr releases fail t
 
 ```bash
 helm repo add mikinhas https://mikinhas.github.io/helm-charts
-helm install jellyseerr mikinhas/jellyseerr
+helm install seerr mikinhas/seerr
 ```
 
 ## Configuration
@@ -52,11 +52,11 @@ persistence:
     - name: config
       size: 1Gi
 volumes:
-  - name: jellyseerr-config
+  - name: seerr-config
     persistentVolumeClaim:
-      claimName: jellyseerr-config
+      claimName: seerr-config
 volumeMounts:
-  - name: jellyseerr-config
+  - name: seerr-config
     mountPath: /app/config
 ```
 
@@ -64,4 +64,4 @@ volumeMounts:
 
 | Port | Description |
 |------|-------------|
-| 5055 | Jellyseerr web UI |
+| 5055 | Seerr web UI |

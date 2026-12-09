@@ -1,15 +1,15 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ include "jellyseerr.fullname" . }}
+  name: {{ include "seerr.fullname" . }}
   labels:
-    {{- include "jellyseerr.labels" . | nindent 4 }}
+    {{- include "seerr.labels" . | nindent 4 }}
 spec:
   type: {{ .Values.service.type }}
   ports:
     - port: {{ .Values.service.port }}
       targetPort: 5055
       protocol: TCP
-      name: jellyseerr
+      name: seerr
   selector:
-    {{- include "jellyseerr.selectorLabels" . | nindent 4 }}
+    {{- include "seerr.selectorLabels" . | nindent 4 }}
