@@ -60,3 +60,10 @@ Create the name of the service account to use
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+{{/*
+Name of the Secret holding the server API key
+*/}}
+{{- define "recyclarr.apiKeySecretName" -}}
+{{- default (printf "%s-api-key" (include "recyclarr.fullname" .)) .Values.apiKey.existingSecret }}
+{{- end }}

@@ -5,5 +5,7 @@ metadata:
   labels:
     {{- include "recyclarr.labels" . | nindent 4 }}
 data:
+  settings.yml: |
+    {{- toYaml .Values.settings | nindent 4 }}
   recyclarr.yml: |
     {{- tpl .Values.config . | nindent 4 }}
