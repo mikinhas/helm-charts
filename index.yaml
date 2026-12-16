@@ -425,6 +425,16 @@ entries:
     version: 0.1.0
   transmission:
   - apiVersion: v2
+    appVersion: 4.1.5
+    created: "2026-12-16T00:06:37.469955427Z"
+    description: A Helm chart for deploying Transmission, a BitTorrent client
+    digest: f6a510d64c364aa7b9b0af409572575ba7f70dbe134763236dff3d602b34db19
+    name: transmission
+    type: application
+    urls:
+    - https://github.com/mikinhas/helm-charts/releases/download/transmission-4.1.5/transmission-4.1.5.tgz
+    version: 4.1.5
+  - apiVersion: v2
     appVersion: 4.1.4
     created: "2026-11-03T22:46:50.914057519Z"
     description: A Helm chart for deploying Transmission, a BitTorrent client
@@ -494,4 +504,4 @@ entries:
     urls:
     - https://github.com/mikinhas/helm-charts/releases/download/transmission-0.1.0/transmission-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-16T00:06:29.481164514Z"
+generated: "2026-12-16T00:06:37.470028858Z"
