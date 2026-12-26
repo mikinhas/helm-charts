@@ -181,6 +181,17 @@ entries:
     version: 2.7.3
   prowlarr:
   - apiVersion: v2
+    appVersion: 3.2.1
+    created: "2026-12-26T16:02:32.030838114Z"
+    description: A Helm chart for deploying Prowlarr, an indexer manager for the *arr
+      apps
+    digest: 75ecf6e8e5ac1d990c0db7e130dff4d993b9161c9f8edafd158efdd98d57eb51
+    name: prowlarr
+    type: application
+    urls:
+    - https://github.com/mikinhas/helm-charts/releases/download/prowlarr-3.2.1/prowlarr-3.2.1.tgz
+    version: 3.2.1
+  - apiVersion: v2
     appVersion: 3.1.0
     created: "2026-11-24T17:08:59.453842409Z"
     description: A Helm chart for deploying Prowlarr, an indexer manager for the *arr
@@ -514,4 +525,4 @@ entries:
     urls:
     - https://github.com/mikinhas/helm-charts/releases/download/transmission-0.1.0/transmission-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-26T16:02:21.941520784Z"
+generated: "2026-12-26T16:02:32.030911533Z"
